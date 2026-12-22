@@ -1,0 +1,47 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/slab-math",
+    "crates/slab-ecs",
+    "crates/slab-physics",
+    "crates/slab-assets",
+    "crates/slab-audio",
+    "crates/slab-gfx",
+    "crates/slab-net",
+    "crates/slab-game",
+]
+
+[workspace.package]
+version = "1.1.0"
+edition = "2021"
+license = "MIT"
+
+[workspace.dependencies]
+slab-math    = { path = "crates/slab-math" }
+slab-ecs     = { path = "crates/slab-ecs" }
+slab-physics = { path = "crates/slab-physics" }
+slab-assets  = { path = "crates/slab-assets" }
+slab-audio   = { path = "crates/slab-audio" }
+slab-gfx     = { path = "crates/slab-gfx" }
+slab-net     = { path = "crates/slab-net" }
+
+[profile.dev]
+opt-level = 1
+debug = 1
+incremental = true
+
+[profile.dev.package.slab-math]
+opt-level = 3
+
+[profile.dev.package.slab-physics]
+opt-level = 2
+
+[profile.dev.package.slab-assets]
+opt-level = 2
+
+[profile.release]
+opt-level = 3
+lto = "thin"
+codegen-units = 1
+panic = "abort"
+strip = "symbols"

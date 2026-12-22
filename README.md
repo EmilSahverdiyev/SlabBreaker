@@ -4,21 +4,24 @@
 
 ## Versiya Strukturu
 Bu repoda hər buraxılış öz ayrıca qovluğunda saxlanılır (asan geri dönüş və versiya müqayisəsi üçün):
-- `Version_1.x` (`Version_1.0`, `Version_1.1`, `Version_1.2`, ...) — kiçik yeniləmələr və bug düzəlişləri
+- `Version_1.x` (`Version_1.0`, `Version_1.1`, `Version_1.2`, ...) — kiçik yeniləmələr və yeni funksiyalar
 - `Version_2.0`, `Version_3.0`, ... — böyük memarlıq və ya kontent yeniləmələri
 
-**Cari son versiya:** [`Version_1.0/`](./Version_1.0/README.md) (bax: [CHANGELOG.md](./CHANGELOG.md))
+**Cari son versiya:** [`Version_1.1/`](./Version_1.1/README.md) (bax: [CHANGELOG.md](./CHANGELOG.md))
 
-## Sürətli Başlanğıc (`Version_1.0`)
+## Sürətli Başlanğıc (`Version_1.1`)
 ```powershell
 # Release build
-cargo build --release --manifest-path ".\Version_1.0\Cargo.toml"
+cargo build --release --manifest-path ".\Version_1.1\Cargo.toml"
 
-# Headless yoxlama testləri (7/7)
-.\Version_1.0\dist\slabbreaker.exe --headless-test
+# Headless yoxlama testləri (9/9)
+.\Version_1.1\dist\slabbreaker.exe --headless-test
+
+# Canlı qlobal İnternet Multiplayer testi (4-parçalı hex kod + STUN + Relay/P2P)
+.\Version_1.1\dist\slabbreaker.exe --net-test
 
 # Oyunu başlat
-.\Version_1.0\dist\slabbreaker.exe
+.\Version_1.1\dist\slabbreaker.exe
 ```
 
 ## Lisenziya
