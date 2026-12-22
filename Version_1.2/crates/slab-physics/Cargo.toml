@@ -1,0 +1,9 @@
+[package]
+name = "slab-physics"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+slab-math = { workspace = true }
+slab-ecs = { workspace = true }

@@ -1,0 +1,14 @@
+[package]
+name = "slab-game"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+slab-math    = { workspace = true }
+slab-ecs     = { workspace = true }
+slab-physics = { workspace = true }
+slab-assets  = { workspace = true }
+slab-audio   = { workspace = true }
+slab-gfx     = { workspace = true }
+slab-net     = { workspace = true }
