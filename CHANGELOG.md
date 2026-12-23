@@ -2,6 +2,27 @@
 
 Bütün buraxılışlar `Version_<major>.<minor>/` qovluqlarında saxlanılır.
 
+## Version_2.2 (2026-12-23)
+- **Performans & Qrafika Mühərriki Optimizasiyası (`slab-gfx`, `slab-math`, `slab-physics`, `slab-game`):**
+  - **Settings → FPS Cap & Fokus Limiti:** `60 / 120 / Unlimited` (QPC + `thread::sleep` + `timeBeginPeriod(1)`); fokus itəndə avtomatik **30 FPS**, menyularda **≤ 60 FPS**.
+  - **Settings → Graphics Preset (`Low / Medium / High`):** `Low`-da kölgə və bloom bağlı, sadə UV beton shaderi, `4` nöqtəvi işıq və `RGBA8`; `Medium`-da `512` 4-tap PCF + `1`-pass bloom + `4` işıq + `R11G11B10F`; `High`-da `1024` 9-tap PCF + `2`-pass bloom + triplanar + `8` işıq + `R11G11B10F` (`RGBA16F` əvəzinə).
+  - **Optimus Async PBO Present:** `gdi_present` tıxacını aradan qaldıran qoşa `GL_PIXEL_PACK_BUFFER` (PBO) asinxron DMA oxuması + zero-copy GDI prezentasiyası (digər GPU-larda birbaşa `SwapBuffers`).
+  - **Instanced VFX & Tək-Batch HUD:** Bütün VFX qutuları cəmi `2` draw call (`1` normal + `1` additive `glDrawElementsInstanced`); bütün HUD mətn və panelləri `1` vahid `glBufferSubData` + `1` `glDrawArrays` (hər sətirdə 768 KB VBO realloc ləğv edildi).
+  - **Frustum Culling & Menyu/Early-Z:** `Frustum::from_view_proj` slab/düşmən/gear/VFX kəsimi; menyularda kölgə söndürülür, bloom `1`-pass-a düşür və `bunker_deck` Early-Z (`glDepthRange(0.0, 0.05)`) + instanced diodlarla overdraw yükünü azaldır.
+  - **SpatialGrid 3D DDA & 60 Hz Fizika:** `raycast_slabs` 3D Amanatides-Woo DDA ilə `SpatialGrid` üzərindən işləyir, `SpatialGrid` duplikat yoxlaması `O(1)` stamp massividir, `FIXED_DT = 1/60` (`MAX_SUBSTEPS = 3`).
+- **Crimson-Edge Reaper Scythe, Universal Parry & Breach Axını (`slab-assets`, `slab-gfx`, `slab-game`, `slab-audio`):**
+  - **Yeni 3B Scythe Modeli (`1,196` tris):** Qırmızı sarğılı tutacaq, nizə-uclu pommel, arxa qartal-dimdiyi, tünd titan gövdə, parlayan qırmızı aypara tiyə və tutacağa invers-kinematika ilə kilidlənmiş zirehli sağ ekzo-qol.
+  - **3-Zərbəli İrəli Dash Kombo (`LMB`):** Normal vuruşda qabağa dash (`15.2–17.5 m/s`) ataraq kəsintisiz qırmızı + tünd mürəkkəb aypara slash VFX ilə 3-mərhələli kombo vurur (`ScytheDash` SFX + düz yerdə təsadüfi Ground Slam qoruması).
+  - **İlişmədən Geri Çağırılmayan Scythe Ultisi (`R`):** Atılan Scythe yalnız yerə/divara saplandıqdan (`StuckInFloor`) sonra geri çağırıla bilər.
+  - **Universal Parry & Boş Parry Delay:** Parry bütün 4 silahda (Mimic bank-shot rikoşetləri daxil) tam aktiv pəncərə + firuzəyi enerji halqası + silaha özəl bonusla işləyir; boşuna parry atanda **`1.15s`** recovery delay + `ParryWhiff` SFX + `PARRY DELAY` HUD barı girir (aktiv izləmə pəncərəsində hücum tutularsa geri qaytarılır).
+  - **Breach Ölüm Axını:** Breach Run `GameOver`-da `[R]` ilə 1-ci səviyyədən yenidən başlama tam ləğv edildi — Breach Run yalnız rejimdən çıxıldıqda sıfırlanır.
+- **Düşmən Balansı, Dron Divar Fixi & Repair Gear Drop (`slab-assets`, `slab-game`, `slab-audio`):**
+  - **Daily Seed & Floor 3–8 Nerfləri:** Daily Seed Tier 6 APEX → **Tier 3** (`<= 8` düşmən, `0.78×` HP, `90s`, real `best_time_ms` hesabı); Breach Floor 3–8 düşmən büdcəsi (`6..13`), HP və zərər yumşaldıldı.
+  - **Yüksək Səviyyə Anti-Aimbot:** `lead_accuracy` `0.18..0.60` limitləndi, yüksək sürətli strafe/dash zamanı hədəf izləmə gecikməsi və burst inersiyası əlavə edildi.
+  - **Dron Divar Keçmə / Divardan Görmə Fixi (`ai.rs`):** 3B raycast steering, bütün slab-lara qarşı swept + 2-keçidli 3-oxlu AABB toqquşması, nazik divar LOS + qanad lüləsi maneə yoxlaması və fog-of-war yaddaşı.
+  - **Düşən Repair Gear Dişliləri (`872` tris):** Öldürülən düşmənlər fırlanan 10-dişli bürünc-polad + zümrüd nüvəli Gear Cog salır; yaralı oyunçuya maqnitlə çəkilib **`+15..+24` can** bərpa edir (`SoundCue::GearPickup`).
+- **İkiqat `dist/` Build & Yoxlama:** `0` compiler warning, `cargo test` OK, `--headless-test` **40/40 OK** (8-mərtəbəli canlı playthrough: 3,150 dron-tick 0 divar-clipping daxil — həm `slabbreaker.exe`, həm `+crt-static` `slabbreaker-static.exe`), **12/12 GPU `--capture`** (Low `RGBA8` / Med `R11G11B10F` / High `R11G11B10F`) + real GeForce 610M Async PBO donanım yoxlaması (`glGetError=0x0`).
+
 ## Version_2.1 (2026-12-23)
 - **Core Qalxan Sistemi (`slab-game`, `slab-audio`):**
   - İstənilən oyun rejimində (`Breach Run`, `Daily Seed`, `Duel vs Mimic`, `Online 1v1`) bütün aktiv və gözləmədə olan düşmənlər öldürülüb bitənə qədər Core Relay-lər fırlanan firuzəyi 3B enerji qalxanı ilə qorunur və məhv edilə bilmir (`SoundCue::ShieldDeflect`, HUD `CLEAR HOSTILES (N)`).
