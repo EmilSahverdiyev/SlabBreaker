@@ -28,15 +28,20 @@
 
 ## Build & Yoxlama
 ```powershell
-# Release build (dist\slabbreaker.exe)
+# 1) Standart dinamik CRT build (dist\slabbreaker.exe)
+cargo build --release --manifest-path "D:\AveBrain\projects\slabbreaker\Version_2.1\Cargo.toml"
+
+# 2) Statik CRT build — VC++ Redistributable x64 tələb etmir (dist\slabbreaker-static.exe)
+$env:RUSTFLAGS = "-C target-feature=+crt-static"
 cargo build --release --manifest-path "D:\AveBrain\projects\slabbreaker\Version_2.1\Cargo.toml"
 
 # Headless yoxlama dəsti (26/26)
 .\dist\slabbreaker.exe --headless-test
+.\dist\slabbreaker-static.exe --headless-test
 
 # GPU ekran görüntüləri (13 kadr)
 .\dist\slabbreaker.exe --capture captures
 
-# Oyunu başlat
-.\dist\slabbreaker.exe
+# Oyunu başlat (VC Redist olmadan işlətmək üçün static variantı seçin)
+.\dist\slabbreaker-static.exe
 ```

@@ -9,19 +9,29 @@ Bu repoda hər buraxılış öz ayrıca qovluğunda saxlanılır (asan geri dön
 
 **Cari son versiya:** [`Version_2.1/`](./Version_2.1/README.md) (bax: [CHANGELOG.md](./CHANGELOG.md))
 
+## `dist/` İcra Faylları (Hər Versiyada 2 Build)
+Hər buraxılışın `dist/` qovluğunda iki hazır Windows x64 ikili faylı təqdim olunur:
+- **`slabbreaker.exe`** — standart dinamik CRT build (VC++ Redistributable x64 quraşdırılmış sistemlər üçün, daha kiçik fayl ölçüsü).
+- **`slabbreaker-static.exe`** — `+crt-static` statik CRT build (**VC++ Redistributable x64 tələb etmir**; başqa PC-lərdə `VCRUNTIME140.dll` / VC Redist x64 xətasının qarşısını almaq üçün bunu işlədin).
+
 ## Sürətli Başlanğıc (`Version_2.1`)
 ```powershell
-# Release build
+# 1) Standart dinamik CRT build -> dist\slabbreaker.exe
+cargo build --release --manifest-path ".\Version_2.1\Cargo.toml"
+
+# 2) Statik CRT (+crt-static, VC Redist tələb etmir) -> dist\slabbreaker-static.exe
+$env:RUSTFLAGS = "-C target-feature=+crt-static"
 cargo build --release --manifest-path ".\Version_2.1\Cargo.toml"
 
 # Headless yoxlama testləri (26/26)
 .\Version_2.1\dist\slabbreaker.exe --headless-test
+.\Version_2.1\dist\slabbreaker-static.exe --headless-test
 
 # Canlı qlobal İnternet Multiplayer testi (4-parçalı hex kod + STUN + Relay/P2P)
-.\Version_2.1\dist\slabbreaker.exe --net-test
+.\Version_2.1\dist\slabbreaker-static.exe --net-test
 
-# Oyunu başlat
-.\Version_2.1\dist\slabbreaker.exe
+# Oyunu başlat (VC Redist xətası olmadan istənilən Windows x64 PC-də)
+.\Version_2.1\dist\slabbreaker-static.exe
 ```
 
 ## Lisenziya

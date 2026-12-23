@@ -22,7 +22,8 @@ Bütün buraxılışlar `Version_<major>.<minor>/` qovluqlarında saxlanılır.
   - **Daily Seed** və **Duel vs Mimic** artıq hər oyunda kompleks xəritə hovuzundan (`Sectors 3..=8`) tam təsadüfi xəritə seçir.
 - **Yüksək Səviyyəli `AI:APEX` (Daily Seed & Duel vs Mimic — `slab-game/src/ai.rs`):**
   - Daily Seed və Duel vs Mimic həmişə maksimum **Tier 6 (`AI:APEX`)** süni intellektlə işləyir: `0.99` ballistik qabaqlama, silah-həssas yayınma (atılan Scythe / Boomerang / Ricochet yayınması), partlayıcı barel və zəif sütun tələləri, APEX Mimic-in künc arxası divardan sekən bank-shot atışları, parkur sıçrayışları və birbaşa atışa qarşı aktiv Parry.
-- **Yoxlama:** `0` compiler warning, `cargo test -p slab-assets` OK, `--headless-test` **26/26 OK**, **13/13 GPU `--capture`** (GeForce 610M) vizual doğrulandı.
+- **İkiqat `dist/` Build (`slabbreaker.exe` + `slabbreaker-static.exe`):** Standart dinamik CRT build ilə yanaşı `-C target-feature=+crt-static` statik CRT build əlavə edildi (VC++ Redistributable x64 / `VCRUNTIME140.dll` asılılığı olmadan istənilən Windows x64 PC-də işləyir).
+- **Yoxlama:** `0` compiler warning, `cargo test -p slab-assets` OK, `--headless-test` **26/26 OK** (həm dinamik, həm `+crt-static`), **13/13 GPU `--capture`** (GeForce 610M) vizual doğrulandı.
 
 ## Version_2.0 (2026-12-23)
 - **14-Hissəli Artikulyasiyalı Hibrit Oyunçu Modeli (`slab-assets/src/player_model.rs`, `slab-gfx`):**

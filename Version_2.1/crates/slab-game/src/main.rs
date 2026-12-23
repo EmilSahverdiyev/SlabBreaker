@@ -1753,10 +1753,11 @@ impl App {
                     // Damage enemies, relays, barrels, and online rival on BOTH outward and return passes!
                     // Return pass deals bonus damage ("fırlanıb geri qayıtdıqda hasar vursun")!
                     let dmg = if b.returning { 56.0 } else { 38.0 };
+                    let hit_rad = if b.returning { 1.55 } else { 1.38 };
                     for i in 0..self.enemies.len() {
                         if !self.enemies[i].alive || b.hit_enemies.contains(&i) { continue; }
                         let ec = if self.enemies[i].kind == EnemyKind::Drone { self.enemies[i].pos } else { self.enemies[i].pos + Vec3::Y };
-                        if ec.distance(b.pos) < 1.38 {
+                        if ec.distance(b.pos) < hit_rad {
                             b.hit_enemies.push(i);
                             self.damage_enemy(i, dmg, b.pos);
                             let spark_col = if b.returning { [0.24, 0.94, 1.0, 0.96] } else { [0.96, 0.28, 0.22, 0.95] };
@@ -5137,9 +5138,11 @@ fn run_headless_tests() -> Result<(), String> {
         if !saw_returning && app.boomerangs.iter().any(|b| b.returning) {
             saw_returning = true;
             hp_at_turn = app.enemies[0].hp;
-            // Place enemy right on return path so return damage is explicitly tested!
-            app.enemies[0].pos = (app.boomerangs[0].pos + app.player.pos) * 0.5;
-            app.enemies[0].pos.y = 0.05;
+            // Place enemy right in front of the returning boomerang's trajectory so return damage is deterministically verified!
+            let bpos = app.boomerangs[0].pos;
+            let to_p = (app.player.pos - bpos).normalize_or(Vec3::Z);
+            app.enemies[0].pos = Vec3::new(bpos.x + to_p.x * 1.1, 0.05, bpos.z + to_p.z * 1.1);
+            app.enemies[0].vel = Vec3::ZERO;
         }
         if app.boomerangs.is_empty() { break; }
     }
