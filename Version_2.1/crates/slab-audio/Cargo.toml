@@ -1,0 +1,8 @@
+[package]
+name = "slab-audio"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+slab-math = { workspace = true }

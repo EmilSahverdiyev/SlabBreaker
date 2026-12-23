@@ -2,6 +2,28 @@
 
 Bütün buraxılışlar `Version_<major>.<minor>/` qovluqlarında saxlanılır.
 
+## Version_2.1 (2026-12-23)
+- **Core Qalxan Sistemi (`slab-game`, `slab-audio`):**
+  - İstənilən oyun rejimində (`Breach Run`, `Daily Seed`, `Duel vs Mimic`, `Online 1v1`) bütün aktiv və gözləmədə olan düşmənlər öldürülüb bitənə qədər Core Relay-lər fırlanan firuzəyi 3B enerji qalxanı ilə qorunur və məhv edilə bilmir (`SoundCue::ShieldDeflect`, HUD `CLEAR HOSTILES (N)`).
+  - Son düşmən öldükdə qalxanlar avtomatik enir (`SoundCue::ShieldDown` + şok halqaları) və Core-lar dağıdıla bilən olur.
+- **4 Silahlı Arsenal & Settings Silah Sırası (`slab-assets/src/weapons.rs`, `slab-gfx`, `slab-game`, `slab-audio`):**
+  - **`[1]` Breacher Revolver:** Mövcud varsayılan silah olduğu kimi qorundu (6 kamera, recoil-jump, hit-only heat, top-break reload, molten silindr bombası).
+  - **`[2]` Ricochet Deagle (`876` tris, 3 hissəli: çərçivə + geri çəkilən xrom sürgü + 7-gülləli maqazin):** Divarlardan dəymə bucağı `x`-ə uyğun dəqiq spekulyar **`180° - 2x`** dönmə bucağı ilə 4 dəfəyədək sekir (`+25%` zərər bonusu/sekmə, qızılı→firuzəyi tracer izləri, `DeagleShot` + yüksələn `RicochetPing` SFX).
+  - **`[3]` Bone-Spine Reaper Scythe (`1,602` tris, `scythe.webp` əsasında):** Onurğa-qabırğa tikanlı, kəllə başlı, paslı aypara tiyəli 3B silah; `LMB` geniş yaxın mənzil kəsimi (`ScytheSlash`), `R` isə fırlanan atış (`ScytheThrow`): qarşısına düşmən çıxarsa düşməndən sekir, divara dəydikdə sekərək beton yerə saplanır (`ScytheEmbed`); üstündən keçməklə və ya `R` ilə geri çağırılır.
+  - **`[4]` Edged Boomerang (`536` tris, `EdgedBoomerang.webp` əsasında):** Qırmızı sarğılı, qoşa asimmetrik xrom tiyəli bumeranq; `LMB` qövslü bumeranq atışı (həm gedişdə, həm də fırlanıb geri qayıtdıqda bonus hasar vurur), `R` isə 3 bumeranqı birdən atır — ortadakı dümdüz gedib düşmənə dəydikdə yoxa çıxır, qalan 2-si sağa və sola qövslə gedərək geri qayıdır.
+  - **Settings → Weapon Slot Loadout (`[1-4]`):** Bütün 4 silahın `[1]`–`[4]` düymələrinə təyinatı (avtomatik swap, dublikatsız), HUD alt-mərkəz dinamik slot paneli və 3B Debug Lab-da 8 modelin (`Player`..`Edged Boomerang`) 360° incələnməsi.
+- **Breach Run Mərtəbə Retry Düzəlişi (`slab-game`):**
+  - Breach Run-da hansı səviyyədə ölsəniz (`Floor -02`..`Floor -08`), `Enter` basdıqda **Floor 1-ə qayıtmır** — Blueprint upgrade-ləri və mərtəbə checkpoint-i qorunaraq cari səviyyə yenidən başladılır (`[R]` ilə istəyə bağlı yeni Floor-1 run).
+- **8 Unikal Sektor + Random Kompleks Xəritələr (`slab-assets/src/floorgen.rs`):**
+  - Breach Run **8 mərtəbəyə** genişləndirildi; 3 yeni monumental kompleks xəritə əlavə edildi:
+    - `Floor 6`: `SECTOR 06 // REACTOR ZIGGURAT` (`80×80m`, 4 pilləli brutalist zikkurat)
+    - `Floor 7`: `SECTOR 07 // HANGING AQUEDUCT` (`84×84m`, kəsişən ikiqat akveduk viadukları)
+    - `Floor 8`: `SECTOR 08 // BRUTALIST PANOPTICON` (`88×88m`, 4 üçmərtəbəli qülləli mega qala)
+  - **Daily Seed** və **Duel vs Mimic** artıq hər oyunda kompleks xəritə hovuzundan (`Sectors 3..=8`) tam təsadüfi xəritə seçir.
+- **Yüksək Səviyyəli `AI:APEX` (Daily Seed & Duel vs Mimic — `slab-game/src/ai.rs`):**
+  - Daily Seed və Duel vs Mimic həmişə maksimum **Tier 6 (`AI:APEX`)** süni intellektlə işləyir: `0.99` ballistik qabaqlama, silah-həssas yayınma (atılan Scythe / Boomerang / Ricochet yayınması), partlayıcı barel və zəif sütun tələləri, APEX Mimic-in künc arxası divardan sekən bank-shot atışları, parkur sıçrayışları və birbaşa atışa qarşı aktiv Parry.
+- **Yoxlama:** `0` compiler warning, `cargo test -p slab-assets` OK, `--headless-test` **26/26 OK**, **13/13 GPU `--capture`** (GeForce 610M) vizual doğrulandı.
+
 ## Version_2.0 (2026-12-23)
 - **14-Hissəli Artikulyasiyalı Hibrit Oyunçu Modeli (`slab-assets/src/player_model.rs`, `slab-gfx`):**
   - İki istinad modelin (`playermodel1.png` çevik taktiki android + `playermodel2.png` brutalist keramik-beton zireh) sintezi ilə **Breacher Exo-Droid** yaradıldı (**5,954 üçbucaq, 14 müstəqil oynaq**): qoşa bucaqlı antenna qulaqlı kamera başı, ikili firuzəyi optik linzalar, qırmızı taktiki zolaqlı monumental çiyinliklər, görünən hidravlik qabırğa/onurğa, nəhəng brutalist sol **Parry əlcəyi (gauntlet)**, 2-oynaqlı parkur ayaqları və 3-hissəli top-break revolver.
