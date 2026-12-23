@@ -2,6 +2,36 @@
 
 Bütün buraxılışlar `Version_<major>.<minor>/` qovluqlarında saxlanılır.
 
+## Version_2.0 (2026-12-23)
+- **14-Hissəli Artikulyasiyalı Hibrit Oyunçu Modeli (`slab-assets/src/player_model.rs`, `slab-gfx`):**
+  - İki istinad modelin (`playermodel1.png` çevik taktiki android + `playermodel2.png` brutalist keramik-beton zireh) sintezi ilə **Breacher Exo-Droid** yaradıldı (**5,954 üçbucaq, 14 müstəqil oynaq**): qoşa bucaqlı antenna qulaqlı kamera başı, ikili firuzəyi optik linzalar, qırmızı taktiki zolaqlı monumental çiyinliklər, görünən hidravlik qabırğa/onurğa, nəhəng brutalist sol **Parry əlcəyi (gauntlet)**, 2-oynaqlı parkur ayaqları və 3-hissəli top-break revolver.
+  - Hər bir parça hiyerarxik FK ilə canlı hərəkət edir (sprint, jump, slide, Ground Slam, silah recoil-i, reload, parry qol zərbəsi).
+  - **Multiplayer (Online 1v1)**, **AI Duel (Mimic)** və **Daily Seed Ghost** rəqiblərinin hamısı artıq tam artikulyasiyalı oyunçu modeli ilə göstərilir (`DuelSnapshot.flags` + `pitch` sinxronizasiyası ilə).
+- **Birinci Şəxs Parry Qolu + İkonik Parry Səs Effekti (`slab-gfx`, `slab-audio`):**
+  - `RMB` Parry zamanı xarakterin ağır zirehli mexaniki sol qolu və nəhəng Parry əlcəyi ekranın sol-mərkəzindən diaqonal keçərək firuzəyi enerji halqası parladır.
+  - Yeni çoxqatlı ikonik `SoundCue::ParryRing` (metal FM zindan cingiltisi + D-maj titan zəng akkordu + sub-bass şok + slow-mo dalğası) və `SoundCue::ParrySwing` əlavə edildi.
+- **Revolver Top-Break Barrel & Silindr Dəyişmə Reload Animasiyası (`slab-gfx`, `slab-audio`, `slab-game`):**
+  - Reload zamanı revolverin ön lüləsi `-60°` aşağı açılır (`ReloadOpen`), qızmış köhnə baraban çıxıb düşür, sol mexaniki əl təzə 6-kameralı silindri daxil edib fırladır (`ReloadInsert`) və lülə kəskin bağlanır (`CylinderReload`).
+- **Ground Slam Mexanikası (`slab-physics`, `slab-game`, `slab-audio`):**
+  - Havada tullanıb `SHIFT` basdıqda yüksək sürətli şaquli **Ground Slam** dalışı başlayır (`GroundSlamDive`); yerə çırpıldıqda genişlənən şok dalğası düşmənləri yuxarı atır/zədələyir, Core-lara və yaxın zəif beton sütun/divarlara zərər verir, barelləri partladır və beton qırıntılarını dağıdıcı mərmiyə çevirir (`GroundSlamImpact`).
+- **Döyüş & Balans Yeniləmələri:**
+  - **Yalnız Zərbədə Artan Heat:** Boşluğa və ya divara atəş açanda Heat artmır (`0.0`); Heat yalnız düşmənə, Mimic-ə, MP rəqibinə və ya Core Relay-lərə dəydikdə yüksəlir.
+  - **Mərmi Knockback Ləğvi:** Düşmən mərmiləri oyunçunu geri atmır (`0` itələmə), multiplayer `PlayerHit` itələməsi hiss edilməyəcək səviyyəyə (`3%`) və zərbə ekran silkələnməsi minimal mikro-titrəyişə (`0.035`) endirildi.
+  - **5 Saniyəlik Gecikməli & Orta-Uzaq Spawn (Breach Run & Daily Seed):** Mərtəbəyə girdikdə düşmənlər dərhal yox, **5.0 saniyə** taktiki geri sayım (`HOSTILES INBOUND`) və holoqrafik xəbərdarlıq sütunlarından sonra oyunçunun canlı mövqeyindən orta/uzaq məsafədə (`Stalker >= 18m`, `Drone >= 22m`, `Monolith >= 24m`) spawn olur; çətin mərtəbələrdə əlavə dalğa bölünərək oyunçunu sıxmır.
+  - **Düşmən Məsafə Rolları & Stalker Yaxın Məsafə Kick-i:** Parry spam-in qarşısını almaq üçün `Stalker` orta-yaxın məsafəyə (`<= 17.5–21.5m`) məhdudlaşdırıldı və yaxında (`<= 3.7m`) parry oluna bilən ağır hidravlik **Melee Kick** atır (parry edildikdə `1.25s` sarsılır); `Drone` isə uzaq-orta hava artilleriyası (`15.5–42.0m`, ideal `25.5m`) kimi fəaliyyət göstərir.
+- **Yenilənmiş Düşmən Artikulyasiyaları (`slab-assets/src/enemy_models.rs`, `slab-gfx`):**
+  - `BruteRigMeshes` **9 parçaya** (`pelvis`, `torso`, müstəqil izləyən `head`, 2-oynaqlı `thigh`+`shin_boot` ilə Melee Kick, dönən 4-lüləli top, zərbə flinch/stun) və `SeraphRigMeshes` **8 parçaya** (müstəqil izləyən qızılı dəbilqə, 2-seqmentli dalğalanan quyruq, charge qanad açılması, raptor dalışı) yüksəldildi.
+- **5 Unikal & Böyüyən Mərtəbə Xəritəsi (`slab-assets/src/floorgen.rs`):**
+  - `Floor 1`: `SECTOR 01 // INTAKE ATRIUM` (`40×40m`, 99 slab, 2 səviyyə)
+  - `Floor 2`: `SECTOR 02 // TURBINE CORRIDORS` (`50×50m`, 162 slab, 2–3 səviyyə, qoşa turbin zalları + asma körpülər)
+  - `Floor 3`: `SECTOR 03 // CRUCIBLE FOUNDRY` (`59×59m`, 188 slab, 3 səviyyə, konsentrik reaktor terasları + üst göyərtələr)
+  - `Floor 4`: `SECTOR 04 // MONOLITH LABYRINTH` (`68×68m`, 199 slab, 3–4 səviyyə, asimmetrik qüllələr + daxili keçidlər)
+  - `Floor 5`: `SECTOR 05 // ABYSSAL CITADEL` (`76×76m`, 270 slab, 4 səviyyə, 12.6m yüksəklikdə xaçvari göy körpülü nəhəng qala)
+  - `Duel`: `SECTOR DUEL // MIRROR VAULT` (`44×44m`, 106 slab, tam 180° simmetrik)
+- **Settings → Debug Mode (`Debug HUD Overlay` + `3D Model & Mechanics Debug Lab`):**
+  - Settings menyusuna həm oyun-içi **Debug HUD Overlay** açarı, həm də 360° orbit kameralı, zoomlu, canlı animasiya & SFX testli, slow-mo, partladılmış oynaq görünüşlü (`[X]`) və məsafə/hitbox halqalı (`[H]`) **3B Debug Lab** əlavə edildi.
+- **Yoxlama:** `0` compiler warning, `--headless-test` **18/18 OK**, **14/14 GPU `--capture`** (GeForce 610M) vizual doğrulandı.
+
 ## Version_1.2 (2026-12-23)
 - **Çox-Materiallı Artikulyasiyalı 3B Düşmən Modelləri (`slab-assets`, `slab-gfx`):**
   - Yeni per-vertex PBR + HDR emissive shader (`RICH_ENTITY_VERT`/`FRAG`) və artikulyasiyalı düşmən rig mühərriki.
